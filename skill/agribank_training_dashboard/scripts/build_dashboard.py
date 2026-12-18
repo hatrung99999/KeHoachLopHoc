@@ -1,10 +1,27 @@
 import argparse
+import base64
 import json
+import mimetypes
 import os
 import re
 import unicodedata
 from datetime import datetime
 import pandas as pd
+
+
+def load_logo_data_uri(logo_path: str) -> str:
+    """Đọc file logo và mã hóa Data URI để nhúng trực tiếp vào index.html."""
+    candidates = [logo_path]
+    if logo_path == "input/Logo.jpg":
+        candidates.extend(["input/logo.jpg", "input/Logo.png", "input/logo.png"])
+    for p in candidates:
+        if p and os.path.exists(p):
+            mime, _ = mimetypes.guess_type(p)
+            mime = mime or "image/jpeg"
+            with open(p, "rb") as f:
+                b64 = base64.b64encode(f.read()).decode("ascii")
+            return f"data:{mime};base64,{b64}"
+    return ""
 
 
 def norm_str(val):
@@ -35,7 +52,7 @@ def fmt_date(val):
         return norm_str(val)
 
 
-def process_excel_to_json(source_path, out_dir, auth_url="", write_json=True):
+def process_excel_to_json(source_path, out_dir, auth_url="", write_json=True, logo_path="input/Logo.jpg"):
     os.makedirs(out_dir, exist_ok=True)
     json_path = os.path.join(out_dir, "data.json")
     records = []
@@ -207,10 +224,39 @@ def process_excel_to_json(source_path, out_dir, auth_url="", write_json=True):
             "canh_bao": norm_str(r.get("Canh_Bao_Doi_Soat")),
         })
 
+    logo_uri = load_logo_data_uri(logo_path)
+    if logo_uri:
+        logo_header_html = (
+            '<div class="w-10 h-10 rounded-[3px] overflow-hidden border border-white/90 bg-[#AF0B35] flex items-center justify-center shrink-0">'
+            f'<img src="{logo_uri}" alt="Logo Agribank" class="w-full h-full object-cover scale-[1.14]" />'
+            '</div>'
+        )
+        logo_auth_html = (
+            '<div class="w-11 h-11 rounded-[4px] overflow-hidden border border-slate-200 bg-[#AF0B35] flex items-center justify-center shrink-0 shadow-sm">'
+            f'<img src="{logo_uri}" alt="Logo Agribank" class="w-full h-full object-cover scale-[1.14]" />'
+            '</div>'
+        )
+        favicon_html = f'<link rel="icon" href="{logo_uri}" />'
+    else:
+        logo_header_html = (
+            '<div class="w-11 h-11 rounded-xl bg-white/95 text-[#AE1C3F] font-display font-extrabold flex items-center justify-center text-lg shadow-md ring-2 ring-white/25 shrink-0">'
+            'AB'
+            '</div>'
+        )
+        logo_auth_html = (
+            '<div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#AE1C3F] flex items-center justify-center shrink-0 border border-rose-200">'
+            '<i data-lucide="shield-check" class="w-6 h-6"></i>'
+            '</div>'
+        )
+        favicon_html = ""
+
     html_output = (
         HTML_TEMPLATE
         .replace("__AUTH_ENABLED__", "true" if auth_url else "false")
         .replace("__AUTH_WEB_APP_URL__", json.dumps(auth_url or ""))
+        .replace("__FAVICON_TAG__", favicon_html)
+        .replace("__LOGO_HEADER_HTML__", logo_header_html)
+        .replace("__LOGO_AUTH_HTML__", logo_auth_html)
     )
     html_path = os.path.join(out_dir, "index.html")
     with open(html_path, "w", encoding="utf-8") as f:
@@ -252,6 +298,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Quản lý Đào tạo Agribank 2026 - TĐTCB</title>
+  __FAVICON_TAG__
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -309,7 +356,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .wrap-anywhere { overflow-wrap: anywhere; }
     .bg-agri-gradient {
-      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      background: #AF0B35;
     }
     .text-agri { color: var(--color-primary); }
     .border-agri { border-color: var(--color-primary); }
@@ -413,9 +460,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <header class="bg-agri-gradient text-white shadow-lg">
     <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-white/95 text-[#AE1C3F] font-display font-extrabold flex items-center justify-center text-lg shadow-md ring-2 ring-white/25">
-          AB
-        </div>
+        __LOGO_HEADER_HTML__
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-xl font-bold tracking-tight">HỆ THỐNG THEO DÕI ĐÀO TẠO AGRIBANK 2026</h1>
@@ -475,9 +520,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <section id="auth-screen" class="hidden flex-1 flex items-center justify-center px-4 py-10">
     <div class="w-full max-w-md exec-card p-6 sm:p-8 space-y-6 border-t-4 border-t-[#AE1C3F]">
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#AE1C3F] flex items-center justify-center shrink-0 border border-rose-200">
-          <i data-lucide="shield-check" class="w-6 h-6"></i>
-        </div>
+        __LOGO_AUTH_HTML__
         <div>
           <h2 class="text-lg font-extrabold text-slate-900">Đăng nhập Cổng Đào tạo 2026</h2>
           <p class="text-xs text-slate-500 mt-0.5">Mỗi đơn vị đăng nhập bằng tài khoản riêng để xem Kế hoạch đào tạo</p>
@@ -4248,8 +4291,9 @@ def main():
     parser.add_argument("--out-dir", default="KHDT", help="Thư mục xuất index.html và data.json")
     parser.add_argument("--auth-url", default="", help="Web App URL của Google Apps Script để bật chế độ đăng nhập phân quyền")
     parser.add_argument("--no-json", action="store_true", help="Không xuất data.json (và xóa data.json cũ) để bảo mật khi dùng Auth Backend")
+    parser.add_argument("--logo", default="input/Logo.jpg", help="Đường dẫn file logo thương hiệu để nhúng vào Dashboard")
     args = parser.parse_args()
-    process_excel_to_json(args.source, args.out_dir, auth_url=args.auth_url.strip(), write_json=not args.no_json)
+    process_excel_to_json(args.source, args.out_dir, auth_url=args.auth_url.strip(), write_json=not args.no_json, logo_path=args.logo)
 
 
 if __name__ == "__main__":
