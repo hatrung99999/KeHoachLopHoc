@@ -461,25 +461,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
         __LOGO_HEADER_HTML__
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-xl font-bold tracking-tight">HỆ THỐNG THEO DÕI ĐÀO TẠO AGRIBANK 2026</h1>
-            <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-rose-50 border border-white/20">
-              <i data-lucide="sparkles" class="w-3 h-3"></i> Executive BI
-            </span>
-          </div>
-          <p class="text-xs text-rose-100/90 mt-0.5">Trường Đào tạo Cán bộ (TĐTCB) • Theo dõi tách bạch Trực tiếp &amp; Trực tuyến</p>
-        </div>
+        <h1 class="text-base sm:text-xl font-bold tracking-tight">HỆ THỐNG THEO DÕI ĐÀO TẠO AGRIBANK 2026</h1>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span id="auth-user-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-white font-semibold">
           <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
           <span id="auth-user-label"></span>
-        </span>
-        <span id="data-source-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/20 border border-white/20 text-rose-50 font-medium">
-          <i data-lucide="database" class="w-3.5 h-3.5"></i>
-          <span>Đang khởi tạo...</span>
         </span>
         <button id="btn-auth-refresh" onclick="refreshAuthSession()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold transition border border-white/20">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
@@ -506,11 +494,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div role="tablist" class="max-w-[1640px] mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto">
         <button id="tab-btn-mgmt" role="tab" aria-selected="true" onclick="switchTab('mgmt')" class="tab-btn tab-active px-4 sm:px-5 py-3 text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
           <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-          <span>1. Góc nhìn Quản lý (TĐTCB) - Điều hành &amp; Hiệu suất</span>
+          <span>1. Quản trị điều hành</span>
         </button>
         <button id="tab-btn-unit" role="tab" aria-selected="false" onclick="switchTab('unit')" class="tab-btn px-4 sm:px-5 py-3 text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
           <i data-lucide="calendar-range" class="w-4 h-4 shrink-0"></i>
-          <span>2. Góc nhìn Đơn vị - Cổng tra cứu Kế hoạch theo Tháng</span>
+          <span>2. Kế hoạch đào tạo theo tháng</span>
         </button>
       </div>
     </nav>
@@ -885,10 +873,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <div class="w-8 h-8 rounded-lg bg-rose-50 text-[#AE1C3F] flex items-center justify-center">
                 <i data-lucide="bar-chart-horizontal" class="w-4 h-4"></i>
               </div>
-              <div>
-                <h3 class="text-sm font-bold text-slate-800">Top 12 Chương trình: Kế hoạch vs Thực tế</h3>
-                <p class="text-[11px] text-slate-500">Hiển thị kèm tỷ lệ hoàn thành (%) ngay trên thanh Thực tế</p>
-              </div>
+              <h3 class="text-sm font-bold text-slate-800">Top 12 Chương trình: Kế hoạch vs Thực tế</h3>
             </div>
           </div>
           <div class="h-80 flex-1"><canvas id="chart-program"></canvas></div>
@@ -900,10 +885,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
               <i data-lucide="pie-chart" class="w-4 h-4"></i>
             </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-800">Cơ cấu theo Hình thức</h3>
-              <p class="text-[11px] text-slate-500">Tổng học viên thực tế</p>
-            </div>
+            <h3 class="text-sm font-bold text-slate-800">Cơ cấu theo Hình thức</h3>
           </div>
           <div class="relative h-56 flex items-center justify-center">
             <canvas id="chart-mode"></canvas>
@@ -921,10 +903,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
               <i data-lucide="award" class="w-4 h-4"></i>
             </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-800">Hiệu suất theo Khối (%)</h3>
-              <p class="text-[11px] text-slate-500">Đường chuẩn 100% kế hoạch</p>
-            </div>
+            <h3 class="text-sm font-bold text-slate-800">Hiệu suất theo Khối (%)</h3>
           </div>
           <div class="h-80 flex-1"><canvas id="chart-khoi"></canvas></div>
         </div>
@@ -942,7 +921,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <h3 class="text-base font-bold text-slate-800">Time Schedule - Lịch tổ chức Lớp học Toàn hệ thống</h3>
                 <span id="m-sched-unsched-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap"></span>
               </div>
-              <p id="m-sched-subtitle" class="text-xs text-slate-600">Theo dõi tiến độ tổ chức lớp học, lịch trùng và mật độ học viên theo bộ lọc thời gian</p>
+              <p id="m-sched-subtitle" class="text-xs text-slate-600"></p>
             </div>
           </div>
 
@@ -979,7 +958,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               </div>
               <div>
                 <h4 class="text-sm font-bold text-slate-800">Gantt Timeline Lớp học (TĐTCB)</h4>
-                <p id="m-gantt-sub" class="text-[11px] text-slate-600">Mã lớp • Hình thức • Thời gian (dd/mm) • Địa điểm • TT/KH HV • Số đơn vị</p>
+                <p id="m-gantt-sub" class="text-[11px] text-slate-600"></p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-3">
@@ -1012,7 +991,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 </div>
                 <div class="min-w-0">
                   <h4 id="m-cal-title" class="text-sm font-bold text-slate-800 truncate">Lịch Tháng Tương tác</h4>
-                  <p class="text-[11px] text-slate-600">Bấm vào một ngày để xem các lớp tổ chức trong ngày đó</p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
@@ -1044,7 +1022,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 </div>
                 <div class="min-w-0">
                   <h4 id="m-load-title" class="text-sm font-bold text-slate-800">Mật độ Lớp &amp; Học viên</h4>
-                  <p id="m-load-sub" class="text-[11px] text-slate-600">So sánh Kế hoạch, Thực tế và Số lớp tổ chức</p>
                 </div>
               </div>
               <span id="m-peak-badge" class="px-2.5 py-1 rounded-full bg-rose-50 text-[#AE1C3F] text-[11px] font-bold border border-rose-200 whitespace-nowrap">-</span>
@@ -1061,10 +1038,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="w-9 h-9 rounded-xl bg-rose-50 text-[#AE1C3F] flex items-center justify-center">
               <i data-lucide="table-2" class="w-4 h-4"></i>
             </div>
-            <div>
-              <h3 class="text-base font-bold text-slate-800">Bảng phân tích chi tiết Đơn vị &amp; Tiến độ</h3>
-              <p class="text-xs text-slate-500">Bấm tiêu đề cột để sắp xếp • Công thức Tỷ lệ = Thực tế / Kế hoạch</p>
-            </div>
+            <h3 class="text-base font-bold text-slate-800">Bảng phân tích chi tiết Đơn vị &amp; Tiến độ</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200">
@@ -1142,10 +1116,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
               <i data-lucide="clipboard-check" class="w-4 h-4"></i>
             </div>
-            <div>
-              <h3 class="text-base font-bold text-slate-800">Tham dự của từng Đơn vị theo Chương trình đào tạo</h3>
-              <p class="text-xs text-slate-500">Đã tham dự CT = có ít nhất 1 HV thực tế (TT &gt; 0) • Tỷ lệ CT tính trên CT có KH &gt; 0 (tách riêng Ngoài KH)</p>
-            </div>
+            <h3 class="text-base font-bold text-slate-800">Tham dự của từng Đơn vị theo Chương trình đào tạo</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
@@ -1168,7 +1139,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div onclick="setProgStatusFilter('all')" class="cursor-pointer rounded-xl bg-white border border-slate-200 p-3 hover:border-slate-300 transition">
               <div class="text-[11px] font-bold uppercase text-slate-500">Lượt (ĐV × CT) trong KH</div>
               <div id="ps-kpi-kh" class="font-display text-xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Tổng lượt phân bổ KH &gt; 0</div>
             </div>
             <div onclick="setProgStatusFilter('attended')" class="cursor-pointer rounded-xl bg-white border border-emerald-200 p-3 hover:border-emerald-300 transition">
               <div class="text-[11px] font-bold uppercase text-emerald-700">Đã tham dự CT (trong KH)</div>
@@ -1176,7 +1146,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <span id="ps-kpi-td" class="font-display text-xl font-extrabold text-[#0F5132] tabular-nums">0</span>
                 <span id="ps-kpi-td-pct" class="text-xs font-bold text-emerald-700 tabular-nums">0%</span>
               </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">KH &gt; 0 &amp; có TT &gt; 0</div>
             </div>
             <div onclick="setProgStatusFilter('not_attended')" class="cursor-pointer rounded-xl bg-white border border-rose-200 p-3 hover:border-rose-300 transition">
               <div class="text-[11px] font-bold uppercase text-[#AE1C3F]">Chưa tham dự CT (0 HV)</div>
@@ -1184,12 +1153,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <span id="ps-kpi-miss" class="font-display text-xl font-extrabold text-[#AE1C3F] tabular-nums">0</span>
                 <span id="ps-kpi-miss-pct" class="text-xs font-bold text-rose-700 tabular-nums">0%</span>
               </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Có KH &gt; 0 nhưng TT = 0</div>
             </div>
             <div onclick="setProgStatusFilter('out_of_plan')" class="cursor-pointer rounded-xl bg-white border border-sky-200 p-3 hover:border-sky-300 transition">
               <div class="text-[11px] font-bold uppercase text-sky-700">Tham dự Ngoài KH</div>
               <div id="ps-kpi-oop" class="font-display text-xl font-extrabold text-sky-700 mt-1 tabular-nums">0</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">KH = 0 nhưng phát sinh TT &gt; 0</div>
             </div>
           </div>
 
@@ -1327,7 +1294,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div>
             <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Số lớp được phân bổ</div>
             <div id="u-kpi-lop" class="font-display text-2xl font-extrabold text-blue-700 mt-1.5 tabular-nums">0 lớp</div>
-            <div class="text-xs text-slate-500 mt-1">Theo kế hoạch đào tạo</div>
           </div>
           <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
             <i data-lucide="calendar-days" class="w-5 h-5"></i>
@@ -1374,7 +1340,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
             <div>
               <h3 class="text-base font-bold text-slate-800">Trực quan hóa Lịch &amp; Thời gian Tham dự Lớp học</h3>
-              <p id="u-vis-subtitle" class="text-xs text-slate-600">Theo dõi ngày trùng lịch, dòng thời gian (Gantt) và mật độ quân số đi học theo từng ngày</p>
+              <p id="u-vis-subtitle" class="text-xs text-slate-600"></p>
             </div>
           </div>
 
@@ -1402,12 +1368,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <!-- Year 12-Month Combo Trend (when UNIT_MONTH === 'ALL') -->
         <div id="u-vis-year-wrap" class="hidden space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-[#AE1C3F] border border-rose-200">Xu hướng 12 Tháng năm 2026</span>
-              <span class="text-slate-600 font-normal">Số lớp phân bổ (Cột) &amp; Tổng chỉ tiêu học viên (Đường) - Bấm vào tháng trên thanh Pills để xem Lịch ngày, Gantt &amp; Mật độ</span>
-            </div>
-          </div>
           <div class="h-72"><canvas id="chart-unit-year"></canvas></div>
         </div>
 
@@ -1422,7 +1382,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 </span>
                 <div>
                   <h4 id="u-cal-title" class="text-sm font-bold text-slate-800">Lịch Tháng</h4>
-                  <p class="text-[11px] text-slate-600">Bấm vào ô ngày hoặc chip mã lớp để lọc bảng lịch học bên dưới theo đúng ngày đó</p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2 text-[11px]">
@@ -1451,7 +1410,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 </span>
                 <div>
                   <h4 class="text-sm font-bold text-slate-800">Dòng thời gian Lớp học (Gantt Timeline)</h4>
-                  <p id="u-gantt-sub" class="text-[11px] text-slate-600">Các lớp diễn ra song song và kéo dài qua ngày</p>
+                  <p id="u-gantt-sub" class="text-[11px] text-slate-600"></p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold">
@@ -1472,7 +1431,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 </span>
                 <div>
                   <h4 class="text-sm font-bold text-slate-800">Mật độ Quân số Đi học Theo Ngày</h4>
-                  <p class="text-[11px] text-slate-600">Tổng HV của đơn vị đang học mỗi ngày (Trực tiếp vs Trực tuyến)</p>
                 </div>
               </div>
               <span id="u-peak-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-[#AE1C3F] border border-rose-200 whitespace-nowrap"></span>
@@ -1496,13 +1454,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <!-- KHỐI 3: HIỂN THỊ LỊCH HỌC (TABLE VIEW & AGENDA TIMELINE CARDS) -->
       <div id="u-table-container" class="exec-card overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-bold text-slate-800">Lịch tổ chức lớp học &amp; Chỉ tiêu Kế hoạch phân bổ của Đơn vị</h3>
-            <p class="text-xs text-slate-500">Chỉ hiển thị Chỉ tiêu Kế hoạch, thời gian, địa điểm/nền tảng và đối tượng học viên</p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-[#AE1C3F] text-xs font-semibold border border-rose-200">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Chỉ tiêu Kế hoạch (Tách bạch Trực tiếp &amp; Trực tuyến)
-          </span>
+          <h3 class="text-base font-bold text-slate-800">Lịch tổ chức lớp học &amp; Chỉ tiêu Kế hoạch phân bổ của Đơn vị</h3>
         </div>
 
         <div class="overflow-x-auto max-h-[600px]">
@@ -2032,6 +1984,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     function setBadgeText(txt) {
       const badge = document.getElementById("data-source-badge");
+      if (!badge) return;
       badge.innerHTML = `<i data-lucide="database" class="w-3.5 h-3.5"></i><span>${esc(txt)}</span>`;
     }
 
@@ -3325,7 +3278,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       // ---------- 1. GANTT TIMELINE TOÀN HỆ THỐNG ----------
       const ganttEl = document.getElementById("m-gantt-container");
       const ganttSub = document.getElementById("m-gantt-sub");
-      ganttSub.textContent = `${fmtNum(ganttPool.length)}/${fmtNum(scheduledEvents.length)} lớp có lịch (${isDailyTrack ? `${spanDays} ngày` : `trục ${listMonthsBetween(spanStartYmd, spanEndYmd).length} tháng`}) • Bấm vào lớp để xem chi tiết`;
+      ganttSub.textContent = `${fmtNum(ganttPool.length)}/${fmtNum(scheduledEvents.length)} lớp có lịch (${isDailyTrack ? `${spanDays} ngày` : `${listMonthsBetween(spanStartYmd, spanEndYmd).length} tháng`})`;
 
       if (ganttPool.length === 0) {
         if (scheduledEvents.length === 0 && allEvents.length > 0) {
@@ -3572,7 +3525,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       if (isDailyTrack) {
         loadTitleEl.textContent = "Mật độ Lớp & Học viên Theo Ngày";
-        loadSubEl.textContent = "Tổng HV Kế hoạch, Thực tế & Số lớp đang diễn ra từng ngày";
+        if (loadSubEl) loadSubEl.textContent = "";
         const sameMonth = spanStartYmd.slice(0, 7) === spanEndYmd.slice(0, 7);
         for (let i = 0; i < spanDays; i++) {
           const ymd = addDaysUTCYMD(spanStartYmd, i);
@@ -3591,7 +3544,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           : "Chưa có lịch";
       } else {
         loadTitleEl.textContent = "Mật độ Lớp & Học viên Theo Tháng";
-        loadSubEl.textContent = "Số lớp khai giảng, HV Kế hoạch & Thực tế từng tháng (bấm cột để mở Lịch tháng)";
+        if (loadSubEl) loadSubEl.textContent = "";
         periodMonths.forEach((ym, idx) => {
           const [yy, mm] = ym.split("-").map(Number);
           const mS = `${ym}-01`;
@@ -3740,7 +3693,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (UNIT_MONTH === "ALL") {
         switcher.classList.add("hidden");
         yearWrap.classList.remove("hidden");
-        subEl.textContent = "Xu hướng 12 tháng năm 2026 - Chọn 1 tháng (T1-T12) để xem Lịch ngày, Gantt & Mật độ quân số";
+        subEl.textContent = "Xu hướng 12 tháng năm 2026";
 
         const mClasses = Array(12).fill(0);
         const mHv = Array(12).fill(0);
@@ -3804,7 +3757,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const daysInMonth = new Date(2026, mInt, 0).getDate();
       const mStart = `2026-${padM}-01`;
       const mEnd = `2026-${padM}-${String(daysInMonth).padStart(2, "0")}`;
-      subEl.textContent = `Tháng ${padM}/2026 (${daysInMonth} ngày) • Hiển thị cả lớp bắt đầu trong tháng và lớp vắt từ tháng trước sang`;
+      subEl.textContent = `Tháng ${padM}/2026 (${daysInMonth} ngày)`;
 
       const calCard = document.getElementById("u-vis-cal-card");
       const ganttCard = document.getElementById("u-vis-gantt-card");
