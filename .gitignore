@@ -1,0 +1,24 @@
+# Du lieu Excel nguon noi bo va file dau ra Excel
+Mẫu 19 2026.xlsx
+Data so luong hv.xlsx
+unmapped_units.csv
+input/
+output/
+*.xlsx
+*.xls
+
+# File khoa / tam cua Office va he thong
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Du lieu JSON tinh va ma nguon backend noi bo (khong dua len GitHub Public)
+KHDT/data.json
+dashboard_2026/
+backend/
